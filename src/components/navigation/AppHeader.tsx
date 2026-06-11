@@ -23,15 +23,24 @@ export function AppHeader() {
 
           <AppNavigation pathname={pathname} />
 
-          <button
-            type="button"
-            onClick={() => setIsMobileMenuOpen((current) => !current)}
-            className="inline-flex items-center justify-center rounded-full border border-zinc-300 px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-700 transition hover:border-zinc-400 md:hidden"
-            aria-expanded={isMobileMenuOpen}
-            aria-controls="mobile-primary-navigation"
-          >
-            Menu
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/sorteio/tatico"
+              className="inline-flex items-center justify-center rounded-full border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-emerald-800 transition hover:border-emerald-400 hover:bg-emerald-100"
+            >
+              Campo tatico
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((current) => !current)}
+              className="inline-flex items-center justify-center rounded-full border border-zinc-300 px-3 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-zinc-700 transition hover:border-zinc-400 md:hidden"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-primary-navigation"
+            >
+              Menu
+            </button>
+          </div>
         </div>
 
         {isMobileMenuOpen ? (

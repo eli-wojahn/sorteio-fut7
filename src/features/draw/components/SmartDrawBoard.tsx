@@ -160,9 +160,15 @@ export function SmartDrawBoard() {
             </div>
           ) : null}
 
-          <Link href="/escalacao" className="inline-flex text-sm font-medium text-sky-700 hover:text-sky-900">
-            Ajustar escalacao do dia
-          </Link>
+          <div className="mt-1 flex flex-col gap-2">
+            <Link href="/escalacao" className="inline-flex text-sm font-medium text-sky-700 hover:text-sky-900">
+              Ajustar escalacao do dia
+            </Link>
+
+            <Link href="/sorteio/tatico" className="inline-flex text-sm font-medium text-emerald-700 hover:text-emerald-900">
+              Abrir visualizacao tatica
+            </Link>
+          </div>
         </aside>
 
         <div className="grid gap-6 lg:grid-cols-2">
