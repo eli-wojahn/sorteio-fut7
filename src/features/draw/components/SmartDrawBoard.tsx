@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { DominantFoot, Position } from "../../../core/domain/football-domain";
+import { DominantFoot } from "../../../core/domain/football-domain";
 import { positionLabels } from "../../../core/domain/positionLabels";
 import { sortByPositionHierarchy } from "../../../core/domain/sortByPositionHierarchy";
 import { useSmartDraw } from "../hooks/useSmartDraw";
