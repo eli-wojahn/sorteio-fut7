@@ -35,7 +35,19 @@ function pickNextMatching(
   return players.find((player) => !usedIds.has(player.id) && allowed.includes(player.position));
 }
 
+function pickBestGoalkeeper(players: readonly TeamDisplayPlayer[], usedIds: Set<string>): TeamDisplayPlayer | undefined {
+  return players
+    .filter((player) => !usedIds.has(player.id) && player.position === Position.GOALKEEPER)
+    .sort((left, right) => right.totalStrength - left.totalStrength)[0];
+}
+
 function pickNextRemaining(players: readonly TeamDisplayPlayer[], usedIds: Set<string>): TeamDisplayPlayer | undefined {
+  const nextOutfield = players.find((player) => !usedIds.has(player.id) && player.position !== Position.GOALKEEPER);
+
+  if (nextOutfield) {
+    return nextOutfield;
+  }
+
   return players.find((player) => !usedIds.has(player.id));
 }
 
@@ -51,7 +63,11 @@ export function mapTeamToFormation(players: readonly TeamDisplayPlayer[]): Tacti
   };
 
   for (const slot of STARTER_SLOTS) {
-    const matching = pickNextMatching(players, usedIds, SLOT_PRIORITY[slot]);
+    const matching =
+      slot === "GOALKEEPER"
+        ? pickBestGoalkeeper(players, usedIds)
+        : pickNextMatching(players, usedIds, SLOT_PRIORITY[slot]);
+
     if (matching) {
       slotPlayers[slot] = matching;
       usedIds.add(matching.id);

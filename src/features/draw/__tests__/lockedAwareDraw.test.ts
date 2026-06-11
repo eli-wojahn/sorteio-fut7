@@ -92,6 +92,53 @@ describe("drawBalancedTeamsRespectingLocks", () => {
     expect(gkB).toBe(1);
   });
 
+  it("never keeps two goalkeepers together when there are only two in total", () => {
+    const eligible = [
+      p("gk-locked", 94, Position.GOALKEEPER),
+      p("gk-free", 62, Position.GOALKEEPER),
+      p("1", 99, Position.DEFENDER),
+      p("2", 97, Position.MIDFIELDER),
+      p("3", 95, Position.STRIKER),
+      p("4", 80, Position.DEFENDER),
+      p("5", 78, Position.MIDFIELDER),
+      p("6", 76, Position.WINGER),
+    ];
+
+    const result = drawBalancedTeamsRespectingLocks({
+      eligiblePlayers: eligible,
+      lockedPlayerIds: ["gk-locked", "1", "2", "3"],
+    });
+
+    const gkA = result.teamA.filter((player) => player.position === Position.GOALKEEPER).length;
+    const gkB = result.teamB.filter((player) => player.position === Position.GOALKEEPER).length;
+
+    expect(gkA).toBe(1);
+    expect(gkB).toBe(1);
+  });
+
+  it("always keeps equal team sizes when total eligible players is even", () => {
+    const eligible = [
+      p("gk-1", 90, Position.GOALKEEPER),
+      p("gk-2", 84, Position.GOALKEEPER),
+      p("d-1", 99, Position.DEFENDER),
+      p("d-2", 96, Position.DEFENDER),
+      p("m-1", 94, Position.MIDFIELDER),
+      p("m-2", 88, Position.MIDFIELDER),
+      p("w-1", 86, Position.WINGER),
+      p("w-2", 82, Position.WINGER),
+      p("s-1", 80, Position.STRIKER),
+      p("p-1", 76, Position.CENTER_FORWARD),
+    ];
+
+    const result = drawBalancedTeamsRespectingLocks({
+      eligiblePlayers: eligible,
+      lockedPlayerIds: ["gk-1", "d-1", "d-2", "m-1"],
+    });
+
+    expect(result.teamA.length).toBe(5);
+    expect(result.teamB.length).toBe(5);
+  });
+
   it("keeps center forwards balanced even with locked players", () => {
     const eligible = [
       p("1", 94, Position.CENTER_FORWARD),

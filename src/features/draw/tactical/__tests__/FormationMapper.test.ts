@@ -3,12 +3,12 @@ import { DominantFoot, Position } from "../../../../core/domain/football-domain"
 import type { TeamDisplayPlayer } from "../../utils/drawPreparation";
 import { buildInitialLayout, mapTeamToFormation, movePlayers, normalizeLayout } from "../FormationMapper";
 
-function makePlayer(id: string, name: string, position: Position): TeamDisplayPlayer {
+function makePlayer(id: string, name: string, position: Position, totalStrength = 70): TeamDisplayPlayer {
   return {
     id,
     name,
     position,
-    totalStrength: 70,
+    totalStrength,
     selected: true,
     dominantFoot: DominantFoot.RIGHT,
     secondaryPositions: [],
@@ -99,5 +99,22 @@ describe("FormationMapper", () => {
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain("s1");
     expect(ids).toContain("r2");
+  });
+
+  it("keeps the strongest goalkeeper in goal and benches weaker extra goalkeeper", () => {
+    const players: TeamDisplayPlayer[] = [
+      makePlayer("gk-weak", "Goleiro Fraco", Position.GOALKEEPER, 60),
+      makePlayer("gk-strong", "Goleiro Forte", Position.GOALKEEPER, 92),
+      makePlayer("d1", "Defensor 1", Position.DEFENDER),
+      makePlayer("d2", "Defensor 2", Position.DEFENDER),
+      makePlayer("m1", "Meio 1", Position.MIDFIELDER),
+      makePlayer("w1", "Winger", Position.WINGER),
+      makePlayer("s1", "Atacante", Position.STRIKER),
+    ];
+
+    const formation = mapTeamToFormation(players);
+
+    expect(formation.slots.GOALKEEPER?.id).toBe("gk-strong");
+    expect(formation.bench.map((player) => player.id)).toContain("gk-weak");
   });
 });
